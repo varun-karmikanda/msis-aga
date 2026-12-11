@@ -31,7 +31,7 @@
 For large packages like PyTorch with CUDA (`cu134`), increase the HTTP timeout so downloads do not drop:
 
 ```bash
-UV_HTTP_TIMEOUT=300 uv add torch torchvision --index pytorch-cu134=https://download.pytorch.org/whl/cu134
+UV_HTTP_TIMEOUT=300 uv add torch --index pytorch-cu134=https://download.pytorch.org/whl/cu134
 ```
 
 * **What this does automatically:**
