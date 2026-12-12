@@ -46,8 +46,34 @@ def tensor_operations():
     matmul = tensor.matmul(transpose_2d)
     print(matmul)
     print(matmul.shape)
+    
+def three_d_tensor():
+    tensor_3d = torch.tensor([[[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]], [[13, 14, 15], [16, 17, 18], [19, 20, 21], [22, 23, 24]]])
+    print(tensor_3d)
+    print(tensor_3d.shape)
+    assert tensor_3d.numel() == 24
+    
+def access_tensor_data():
+    tensor = torch.tensor([[10, 20, 30, 40], [50, 60, 70, 80]])
+    assert tensor.shape == (2, 4)
+    
+    # torch.select(): Pick the values of the given dimension
+    assert torch.equal(torch.select(tensor, dim=0, index=0), torch.tensor([10, 20, 30, 40]))
+    assert torch.equal(torch.select(tensor, dim=1, index=3), torch.tensor([40, 80]))
+    
+    # torch.index_select(): Pick multiple index across same dimension
+    assert torch.equal(torch.index_select(tensor, dim=0, index=torch.tensor([1,0])), torch.tensor([[50, 60, 70, 80], [10, 20, 30, 40]]))
+    
+    assert torch.equal(torch.index_select(tensor, dim=1, index=torch.tensor([2, 0])), torch.tensor([[30, 10], [70, 50]]))
+    
+    # torch.gather(): Pick different index per dimension
+    assert torch.equal(torch.gather(tensor, dim=0, index=torch.tensor([[1, 0, 0], [0, 1, 0]])), torch.tensor([[50, 20, 30], [10, 60, 30]]))
+    
+    assert torch.equal(torch.gather(tensor, dim=1, index=torch.tensor([[2, 1], [3, 0]])), torch.tensor([[30, 20], [80, 50]]))
 
 if __name__ == "__main__":
     tensors()
     tensor_types()
     tensor_operations()
+    three_d_tensor()
+    access_tensor_data()
